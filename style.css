@@ -1,0 +1,72 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page Center Setup */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #10131c;
+}
+
+/* Navigation Container */
+.navigation {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    background: #212532;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
+    transition-delay: 0.8s;
+}
+
+/* Expand View on Click */
+.navigation.active {
+    width: 200px;
+    height: 200px;
+    transition-delay: 0s;
+}
+
+/* Dots Setup */
+.navigation span {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 50%;
+    /* Variables used from HTML */
+    transform: translate(calc(12px * var(--x)), calc(12px * var(--y)));
+    transition: 0.5s;
+}
+
+/* Dots Transformation when Active */
+.navigation.active span {
+    width: 45px;
+    height: 45px;
+    background: #333744;
+    transform: translate(calc(60px * var(--x)), calc(60px * var(--y)));
+}
+
+/* Icon Hidden Initially */
+.navigation span ion-icon {
+    font-size: 0em;
+    transition: 0.5s;
+}
+
+/* Icon Visible when Active */
+.navigation.active span ion-icon {
+    font-size: 1.35em;
+    color: #fff;
+}
